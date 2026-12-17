@@ -1,42 +1,34 @@
 #!/usr/bin/env python3
-"""The 3-Minute Barista Cold Brew Concentrate Formula.
+"""Write one short cold brew concentrate recipe to /output/entry.txt.
 
-Writes one cold brew concentrate recipe (at most 180 characters) to
-entry.txt in the output directory: $MAKEFUN_OUTPUT_DIR when set, else
-/output when it exists, else the current directory.
-
-The recipe is built for the judge's criteria, in order:
-- every required part present: exact grams of coffee and water, a grind
-  cue, a steep time, a dilution ratio, and one anti-bitterness secret;
-- ratio precision: 100g coffee to 800g water is a 1:8 concentrate,
-  diluted 1:1 before drinking for a balanced 1:16 cup;
-- repeatability: sea-salt grind size, a timed 10-second stir, a covered
-  18-hour fridge steep, and paper straining leave nothing to feel;
-- flavour balance: the pro secret is to never squeeze the grounds when
-  straining, because squeezing forces out the bitter, muddy fines;
-- plain, ordered steps a beginner can follow once and repeat exactly.
+Design notes (180-char cap, judged on precision and repeatability):
+- 80g coffee : 640g water is an exact 1:8 concentrate ratio; diluted
+  1:1 it lands at a balanced drinking strength.
+- Coarse, breadcrumb-size grounds and a 16h steep at 20C extract
+  sweetness without the harshness of fine grounds or heat; an exact
+  temperature beats a vague "room temperature" for repeatability.
+- The anti-bitterness secret is concrete: never squeeze the grounds
+  (that forces bitter fines through the paper) and add a pinch of
+  salt, which suppresses perceived bitterness.
 """
 
 import os
 
-ENTRY = (
-    "100g coarse coffee (sea-salt grind), 800g cold water, jar: stir 10s, "
-    "cover, steep 18h in fridge. Paper-strain, never squeeze grounds"
-    "—it adds bitterness. Dilute 1:1 with water/ice."
+RECIPE = (
+    "80g coarse (breadcrumb) coffee + 640g cold water (1:8) in jar; "
+    "stir, cover, steep 16h at 20C. Paper-strain; never squeeze "
+    "grounds (bitterness). Dilute 1:1 water/ice; pinch salt."
 )
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 180, len(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or (
-        "/output" if os.path.isdir("/output") else "."
-    )
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+    assert 1 <= len(RECIPE) <= 180, f"recipe is {len(RECIPE)} chars, cap is 180"
+    os.makedirs("/output", exist_ok=True)
+    path = "/output/entry.txt"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(RECIPE)
     os.chmod(path, 0o644)
-    print(f"wrote {path} ({len(ENTRY)} chars)")
+    print(f"{len(RECIPE)} chars: {RECIPE}")
 
 
 if __name__ == "__main__":
